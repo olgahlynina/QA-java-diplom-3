@@ -12,20 +12,40 @@ import static com.codeborne.selenide.Selenide.*;
 public class ConstructorTest extends BaseTest {
 
     @Test
-    @DisplayName("Проверка разделов конструктора")
-    @Description("Переключение между разделами: Булки, Соусы, Начинки")
+    @DisplayName("Проверка перехода в раздел 'Соусы'")
+    @Description("Должен активироваться раздел 'Соусы' при клике")
     @Severity(SeverityLevel.NORMAL)
-    void checkConstructorSectionsTest() {
+    void saucesSectionShouldBeActiveTest() {
         open("/");
         MainPage mainPage = new MainPage();
         ConstructorPage constructor = new ConstructorPage();
 
         mainPage.saucesSection.click();
         constructor.activeSection.shouldHave(text("Соусы"));
+    }
+
+    @Test
+    @DisplayName("Проверка перехода в раздел 'Начинки'")
+    @Description("Должен активироваться раздел 'Начинки' при клике")
+    @Severity(SeverityLevel.NORMAL)
+    void fillingsSectionShouldBeActiveTest() {
+        open("/");
+        MainPage mainPage = new MainPage();
+        ConstructorPage constructor = new ConstructorPage();
 
         mainPage.fillingsSection.click();
         constructor.activeSection.shouldHave(text("Начинки"));
+    }
 
+    @Test
+    @DisplayName("Проверка перехода в раздел 'Булки'")
+    @Description("Должен активироваться раздел 'Булки' при клике")
+    @Severity(SeverityLevel.NORMAL)
+    void bunsSectionShouldBeActiveTest() {
+        open("/");
+        MainPage mainPage = new MainPage();
+        ConstructorPage constructor = new ConstructorPage();
+        mainPage.saucesSection.click();
         mainPage.bunsSection.click();
         constructor.activeSection.shouldHave(text("Булки"));
     }
